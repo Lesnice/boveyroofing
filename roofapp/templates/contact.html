@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+    <section class="contact">
+        <h1>Contact Us</h1>
+        <hr class="custom-line">
+        <h2>Get in touch</h2>
+        <hr class="custom-line">
+        <p>Tel:07360174263</p>
+        <p>Email:boveyroofing@outlook.com</p>
+        <hr class="custom-line">
+        <h2>Opened Hours</h2>
+        <p>Mon - Fri 08:30 - 17:00</p>
+        <p>Sat -     08:30 - 12:00</p>
+        <hr class="custom-line">
+        <p>Get in touch with us for a free consultation.</p>
+        <form action="/send-email" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            
+            <button type="submit">Send</button>
+        </form>
+        
+    </section>
+{% endblock %}
