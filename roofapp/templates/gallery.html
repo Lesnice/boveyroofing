@@ -6,11 +6,11 @@
     <section class="gallery">
         <h1>Our Work Gallery</h1>
         <hr class="custom-line">
-        <p>Check out some of our recent roofing projects.</p>
+        <p>Check out some of our recent roofing projects. Click an image to view it larger.</p>
         <div class="gallery-grid">
             {% for image in gallery_images %}
                 <div class="gallery-item">
-                    <img src="{{ url_for('static', filename='images/gallery/' + image) }}" alt="Gallery Image">
+                    <img src="{{ url_for('static', filename='images/gallery/' + image) }}" alt="Bovey Roofing project photo {{ loop.index }}" loading="lazy">
                 </div>
             {% endfor %}
         </div>

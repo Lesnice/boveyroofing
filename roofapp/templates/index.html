@@ -7,7 +7,7 @@
         <h1>Welcome to Bovey Roofing</h1>
         <p>Your trusted partner for quality roofing solutions.</p>
         <a href="/services" class="btn">Our Services</a>
-        <a href="/contact" class="btn"> Contact Us</a>
+        <a href="/contact" class="btn btn-outline">Contact Us</a>
     </section>
 
     <!-- Image Carousel -->
@@ -17,37 +17,39 @@
                 <img src="{{ url_for('static', filename='images/roof1.jpg') }}" alt="Roofing Image 1">
                 <img src="{{ url_for('static', filename='images/roof2.jpg') }}" alt="Roofing Image 2">
                 <img src="{{ url_for('static', filename='images/roof3.jpg') }}" alt="Roofing Image 3">
-                <img src="{{ url_for('static', filename='images/roof4.jpg') }}" alt="Roofing Image 3">
+                <img src="{{ url_for('static', filename='images/roof4.jpg') }}" alt="Roofing Image 4">
             </div>
         </div>
-        <button class="carousel-btn prev" onclick="prevSlide()">&#10094;</button>
-        <button class="carousel-btn next" onclick="nextSlide()">&#10095;</button>
+        <button class="carousel-btn prev" onclick="prevSlide()" aria-label="Previous slide">&#10094;</button>
+        <button class="carousel-btn next" onclick="nextSlide()" aria-label="Next slide">&#10095;</button>
     </section>
 
     <!-- What We Do Section -->
     <section class="what-we-do">
         <h2>What We Do</h2>
-                <hr class="custom-line">
+        <hr class="custom-line">
         <p>
-            At Bovey Roofing, we specialize in providing high-quality roofing services for both residential and commercial properties. 
-            From roof installations and repairs to maintenance and gutter cleaning, we ensure your roof is in top condition. 
+            At Bovey Roofing, we specialize in providing high-quality roofing services for both residential and commercial properties.
+            From roof installations and repairs to maintenance and gutter cleaning, we ensure your roof is in top condition.
             With versatility and experience, we are committed to delivering excellence in every project.
         </p>
         <a href="/contact" class="btn">Get in Touch</a>
     </section>
+
     <section class="what-we-do">
         <h2>Company Details</h2>
-                <hr class="custom-line">
-        <p> Bovey Roofing Ltd Company Registration
-            Number: 16250269 </p>
+        <hr class="custom-line">
+        <p>Bovey Roofing Ltd Company Registration Number: 16250269</p>
+    </section>
+
     <!-- Social Media Links -->
     <section class="social-media">
         <h2>Follow Us</h2>
         <div class="social-links">
-            <a href="https://facebook.com/profile.php?id=61573770262451" target="_blank">
+            <a href="https://facebook.com/profile.php?id=61573770262451" target="_blank" rel="noopener" aria-label="Bovey Roofing on Facebook">
                 <img src="{{ url_for('static', filename='images/facebook.png') }}" alt="Facebook">
             </a>
-            <a href="https://instagram.com/yourinstagrampage" target="_blank">
+            <a href="https://instagram.com/yourinstagrampage" target="_blank" rel="noopener" aria-label="Bovey Roofing on Instagram">
                 <img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram">
             </a>
         </div>
