@@ -42,7 +42,8 @@ def gallery():
         'gallery3.jpg',
         'gallery4.jpg',
         'gallery5.jpg',
-        'gallery6.jpg'
+        'gallery6.jpg',
+        'gallery7.jpg'
     ]
     return render_template('gallery.html', active_page=request.endpoint, gallery_images=gallery_images)
 
