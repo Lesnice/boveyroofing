@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {% extends "base.html" %}
 
 {% block title %}Gallery{% endblock %}
@@ -16,3 +17,23 @@
         </div>
     </section>
 {% endblock %}
+=======
+{% extends "base.html" %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+    <section class="gallery">
+        <h1>Our Work Gallery</h1>
+        <hr class="custom-line">
+        <p>Check out some of our recent roofing projects.</p>
+        <div class="gallery-grid">
+            {% for image in gallery_images %}
+                <div class="gallery-item">
+                    <img src="{{ url_for('static', filename='images/gallery/' + image) }}" alt="Gallery Image">
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
+>>>>>>> Stashed changes
