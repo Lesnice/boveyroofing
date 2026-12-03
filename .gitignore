@@ -14,3 +14,7 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Runtime data (uploads, database, secret key)
+instance/
+*.db

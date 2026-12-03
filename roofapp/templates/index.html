@@ -11,18 +11,21 @@
     </section>
 
     <!-- Image Carousel -->
+    {% if carousel_photos %}
     <section class="carousel">
         <div class="carousel-container">
             <div class="carousel-slide">
-                <img src="{{ url_for('static', filename='images/roof1.jpg') }}" alt="Roofing Image 1">
-                <img src="{{ url_for('static', filename='images/roof2.jpg') }}" alt="Roofing Image 2">
-                <img src="{{ url_for('static', filename='images/roof3.jpg') }}" alt="Roofing Image 3">
-                <img src="{{ url_for('static', filename='images/roof4.jpg') }}" alt="Roofing Image 4">
+                {% for p in carousel_photos %}
+                <img src="{{ photo_url(p) }}" alt="{{ p['alt'] }}"{% if not loop.first %} loading="lazy"{% endif %}>
+                {% endfor %}
             </div>
         </div>
+        {% if carousel_photos|length > 1 %}
         <button class="carousel-btn prev" onclick="prevSlide()" aria-label="Previous slide">&#10094;</button>
         <button class="carousel-btn next" onclick="nextSlide()" aria-label="Next slide">&#10095;</button>
+        {% endif %}
     </section>
+    {% endif %}
 
     <!-- What We Do Section -->
     <section class="what-we-do">
@@ -78,6 +81,6 @@
         }
 
         // Auto-rotate the carousel every 5 seconds
-        setInterval(nextSlide, 5000);
+        if (document.querySelectorAll('.carousel-slide img').length > 1) setInterval(nextSlide, 5000);
     </script>
 {% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Login{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+    <section class="staff-card staff-narrow">
+        <h1>Staff Login</h1>
+        <hr class="custom-line">
+        {% include "_flash.html" %}
+        <form method="post" class="staff-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" required autofocus>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button type="submit" class="btn">Log in</button>
+        </form>
+    </section>
+{% endblock %}

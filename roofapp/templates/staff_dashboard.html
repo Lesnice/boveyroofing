@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Photos{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+    <section class="staff-card">
+        <div class="staff-bar">
+            <h1>Manage Photos</h1>
+            <form method="post" action="{{ url_for('staff_logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <span class="staff-user">Signed in as {{ session['staff'] }}</span>
+                <button type="submit" class="btn btn-outline btn-small">Log out</button>
+            </form>
+        </div>
+        <hr class="custom-line">
+        {% include "_flash.html" %}
+
+        <h2>Add photos</h2>
+        <form method="post" action="{{ url_for('staff_upload') }}" enctype="multipart/form-data" class="staff-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="photos">Choose photos (JPG, PNG or WebP - you can pick several)</label>
+            <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+            <label for="caption">Short description (optional, helps accessibility)</label>
+            <input type="text" id="caption" name="caption" maxlength="150" placeholder="e.g. New slate roof, Bovey Tracey">
+            <div class="staff-checks">
+                <label><input type="checkbox" name="in_carousel" value="1" checked> Show in home page carousel</label>
+                <label><input type="checkbox" name="in_gallery" value="1" checked> Show in gallery</label>
+            </div>
+            <button type="submit" class="btn">Upload</button>
+        </form>
+
+        <h2>Photos on the site ({{ photos|length }})</h2>
+        {% if photos %}
+        <ul class="staff-photos">
+            {% for p in photos %}
+            <li>
+                <img src="{{ photo_url(p) }}" alt="{{ p['alt'] }}" loading="lazy">
+                <div class="staff-photo-meta">
+                    <span>{{ p['alt'] }}</span>
+                    <small>{% if p['in_carousel'] %}Carousel{% endif %}{% if p['in_carousel'] and p['in_gallery'] %} + {% endif %}{% if p['in_gallery'] %}Gallery{% endif %}</small>
+                </div>
+                <form method="post" action="{{ url_for('staff_delete', photo_id=p['id']) }}" onsubmit="return confirm('Remove this photo from the site? This cannot be undone.');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn-danger">Remove</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+            <p>There are no photos yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}

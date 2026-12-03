@@ -920,3 +920,83 @@ main {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   Staff area (login + photo management)
+   ========================================================= */
+.staff-card {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 36px 30px;
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.staff-narrow { max-width: 420px; }
+.staff-card h1, .staff-card h2 { text-align: center; }
+.staff-card h2 { margin-top: 36px; font-size: 1.3rem; }
+
+.staff-form { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.staff-form label { font-weight: 600; font-size: 0.95rem; }
+.staff-form input[type="text"],
+.staff-form input[type="password"],
+.staff-form input[type="file"] {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    width: 100%;
+}
+.staff-form .btn { align-self: flex-start; margin-top: 8px; cursor: pointer; }
+.staff-checks { display: flex; flex-wrap: wrap; gap: 18px; }
+.staff-checks label { font-weight: 500; }
+
+.staff-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.staff-bar h1 { margin: 0; }
+.staff-bar form { display: flex; align-items: center; gap: 12px; }
+.staff-user { color: var(--text-muted); font-size: 0.9rem; }
+.btn-small { padding: 6px 14px; font-size: 0.9rem; cursor: pointer; }
+
+.flash { padding: 10px 14px; border-radius: var(--radius-sm); margin: 12px 0; font-weight: 500; }
+.flash-ok { background: #e3f4e3; color: #1e5b1e; }
+.flash-error { background: #fbe4e4; color: #8a1c1c; }
+:root[data-theme="dark"] .flash-ok { background: #1d3a1d; color: #bfe8bf; }
+:root[data-theme="dark"] .flash-error { background: #4a1f1f; color: #f5c3c3; }
+
+.staff-photos {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+.staff-photos li {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+.staff-photos img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.staff-photo-meta { padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1; font-size: 0.9rem; }
+.staff-photo-meta small { color: var(--text-muted); }
+.staff-photos form { padding: 0 12px 12px; }
+.btn-danger {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: #b3261e;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-danger:hover { background: #8c1d17; }
+
+.staff-link { color: inherit; opacity: 0.7; font-size: 0.85rem; }
